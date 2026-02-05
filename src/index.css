@@ -1,0 +1,286 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 居家照護改裝 CRM/ERP 設計系統
+   - 主色：深青藍綠（專業、信任）
+   - 強調色：暖橙（行動呼籲）
+   - 背景：溫暖米白（居家感）
+*/
+
+@layer base {
+  :root {
+    /* 核心背景 */
+    --background: 40 33% 98%;
+    --foreground: 200 25% 15%;
+
+    /* 卡片 */
+    --card: 0 0% 100%;
+    --card-foreground: 200 25% 15%;
+
+    /* 彈出層 */
+    --popover: 0 0% 100%;
+    --popover-foreground: 200 25% 15%;
+
+    /* 主色：深青藍綠 */
+    --primary: 175 45% 35%;
+    --primary-foreground: 0 0% 100%;
+
+    /* 次要色：淺米色 */
+    --secondary: 35 30% 94%;
+    --secondary-foreground: 200 25% 20%;
+
+    /* 靜音色 */
+    --muted: 40 20% 94%;
+    --muted-foreground: 200 15% 45%;
+
+    /* 強調色：暖橙 */
+    --accent: 25 95% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    /* 破壞性 */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* 成功色 */
+    --success: 145 63% 42%;
+    --success-foreground: 0 0% 100%;
+
+    /* 警告色 */
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    /* 資訊色 */
+    --info: 199 89% 48%;
+    --info-foreground: 0 0% 100%;
+
+    /* 邊框與輸入 */
+    --border: 35 20% 88%;
+    --input: 35 20% 88%;
+    --ring: 175 45% 35%;
+
+    --radius: 0.75rem;
+
+    /* 側邊欄 */
+    --sidebar-background: 200 25% 15%;
+    --sidebar-foreground: 40 20% 94%;
+    --sidebar-primary: 175 45% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 200 20% 22%;
+    --sidebar-accent-foreground: 40 20% 94%;
+    --sidebar-border: 200 20% 25%;
+    --sidebar-ring: 175 45% 45%;
+
+    /* 漸層 */
+    --gradient-primary: linear-gradient(135deg, hsl(175 45% 35%) 0%, hsl(185 50% 30%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(25 95% 55%) 0%, hsl(35 95% 50%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(40 33% 98%) 0%, hsl(35 30% 94%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%) 0%, hsl(40 20% 98%) 100%);
+
+    /* 陰影 */
+    --shadow-sm: 0 1px 2px 0 hsl(200 25% 15% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(200 25% 15% / 0.07), 0 2px 4px -2px hsl(200 25% 15% / 0.05);
+    --shadow-lg: 0 10px 15px -3px hsl(200 25% 15% / 0.08), 0 4px 6px -4px hsl(200 25% 15% / 0.05);
+    --shadow-xl: 0 20px 25px -5px hsl(200 25% 15% / 0.1), 0 8px 10px -6px hsl(200 25% 15% / 0.05);
+    --shadow-glow: 0 0 20px hsl(175 45% 35% / 0.15);
+    --shadow-accent: 0 4px 14px hsl(25 95% 55% / 0.25);
+  }
+
+  .dark {
+    --background: 200 25% 10%;
+    --foreground: 40 20% 94%;
+
+    --card: 200 20% 14%;
+    --card-foreground: 40 20% 94%;
+
+    --popover: 200 20% 14%;
+    --popover-foreground: 40 20% 94%;
+
+    --primary: 175 50% 45%;
+    --primary-foreground: 200 25% 10%;
+
+    --secondary: 200 20% 20%;
+    --secondary-foreground: 40 20% 94%;
+
+    --muted: 200 20% 18%;
+    --muted-foreground: 200 15% 60%;
+
+    --accent: 25 95% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 145 63% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 55%;
+    --warning-foreground: 0 0% 100%;
+
+    --info: 199 89% 55%;
+    --info-foreground: 0 0% 100%;
+
+    --border: 200 20% 22%;
+    --input: 200 20% 22%;
+    --ring: 175 50% 45%;
+
+    --sidebar-background: 200 25% 8%;
+    --sidebar-foreground: 40 20% 94%;
+    --sidebar-primary: 175 50% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 200 20% 15%;
+    --sidebar-accent-foreground: 40 20% 94%;
+    --sidebar-border: 200 20% 18%;
+    --sidebar-ring: 175 50% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Noto Sans TC', 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  /* 卡片懸浮效果 */
+  .card-hover {
+    @apply transition-all duration-300 ease-out;
+  }
+  .card-hover:hover {
+    @apply -translate-y-1;
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* 玻璃擬態 */
+  .glass {
+    @apply backdrop-blur-md bg-card/80 border border-border/50;
+  }
+
+  /* 漸層按鈕 */
+  .btn-gradient-primary {
+    background: var(--gradient-primary);
+    @apply text-primary-foreground shadow-md hover:shadow-lg transition-all duration-300;
+  }
+  .btn-gradient-primary:hover {
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+  }
+
+  .btn-gradient-accent {
+    background: var(--gradient-accent);
+    @apply text-accent-foreground transition-all duration-300;
+    box-shadow: var(--shadow-accent);
+  }
+  .btn-gradient-accent:hover {
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+  }
+
+  /* 懸浮聯繫按鈕 */
+  .floating-contact {
+    @apply fixed bottom-6 right-6 z-50;
+  }
+
+  /* 狀態標籤基礎 */
+  .status-badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  /* 資料表格 */
+  .data-table-header {
+    @apply bg-muted/50 text-muted-foreground font-medium text-sm;
+  }
+
+  /* 側邊欄項目 */
+  .sidebar-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-foreground/80 hover:text-sidebar-foreground hover:bg-sidebar-accent transition-colors;
+  }
+  .sidebar-item.active {
+    @apply bg-sidebar-accent text-sidebar-primary font-medium;
+  }
+
+  /* 頁面容器 */
+  .page-container {
+    @apply min-h-screen bg-background;
+  }
+
+  /* 區塊標題 */
+  .section-title {
+    @apply text-2xl md:text-3xl font-bold text-foreground;
+  }
+
+  .section-subtitle {
+    @apply text-muted-foreground text-base md:text-lg;
+  }
+
+  /* 表單標籤 */
+  .form-label {
+    @apply text-sm font-medium text-foreground;
+  }
+
+  /* 統計卡片 */
+  .stat-card {
+    @apply bg-card rounded-xl p-5 border border-border/50;
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* 行動呼籲區 */
+  .cta-section {
+    background: var(--gradient-primary);
+    @apply text-primary-foreground;
+  }
+}
+
+@layer utilities {
+  .text-gradient-primary {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-pulse-soft {
+    animation: pulse-soft 2s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 3px;
+  }
+}
